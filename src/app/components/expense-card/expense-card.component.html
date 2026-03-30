@@ -1,0 +1,58 @@
+<div class="expense-card-section">
+    <div class="section-header" *ngIf="selectedDate">
+        <h3 class="section-title">
+            <mat-icon>receipt_long</mat-icon>
+            Expenses for {{ formatDate(selectedDate) }}
+        </h3>
+        <span class="total-badge" *ngIf="expenses.length > 0">Total: ₹{{ getTotal() | number }}</span>
+    </div>
+
+    <div class="section-header" *ngIf="!selectedDate">
+        <h3 class="section-title">
+            <mat-icon>receipt_long</mat-icon>
+            All Expenses
+        </h3>
+        <span class="total-badge" *ngIf="expenses.length > 0">Total: ₹{{ getTotal() | number }}</span>
+    </div>
+
+    <!-- Skeleton Loaders -->
+    <div class="skeleton-list" *ngIf="loading">
+        <div class="skeleton-card" *ngFor="let s of skeletons">
+            <div class="skeleton-line wide"></div>
+            <div class="skeleton-line medium"></div>
+            <div class="skeleton-line narrow"></div>
+        </div>
+    </div>
+
+    <!-- Empty State -->
+    <div class="empty-state" *ngIf="!loading && expenses.length === 0">
+        <mat-icon class="empty-icon">savings</mat-icon>
+        <p>No expenses found</p>
+        <span>Click "Add Expense" to get started</span>
+    </div>
+
+    <!-- Expense Cards -->
+    <div class="cards-list" [@listAnimation]="expenses.length" *ngIf="!loading && expenses.length > 0">
+        <mat-card class="expense-item" [class.deleted]="exp.isDeleted" *ngFor="let exp of expenses; trackBy: trackByExpenseId">
+            <div class="card-content">
+                <div class="avatar" [style.background]="getAvatarColor(exp.paidByUserName)">
+                    {{ exp.paidByUserName.charAt(0).toUpperCase() }}
+                </div>
+                <div class="card-details">
+                    <div class="amount">
+                        ₹{{ exp.amount | number }}
+                        <span class="deleted-badge" *ngIf="exp.isDeleted">DELETED</span>
+                    </div>
+                    <div class="reason">{{ exp.reason }}</div>
+                    <div class="paid-by">
+                        <mat-icon class="small-icon">person</mat-icon>
+                        {{ exp.paidByUserName }}
+                    </div>
+                </div>
+                <button mat-icon-button class="delete-btn" (click)="onDelete(exp.id)" title="Delete" *ngIf="!exp.isDeleted">
+                    <mat-icon>delete_outline</mat-icon>
+                </button>
+            </div>
+        </mat-card>
+    </div>
+</div>

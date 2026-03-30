@@ -1,0 +1,130 @@
+.calendar-container {
+    background: #1A1A2E;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(108, 99, 255, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+    .calendar-header {
+        text-align: center;
+        margin-bottom: 16px;
+
+        .month-label {
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #E0E0FF;
+        }
+    }
+
+    .weekday-row {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        margin-bottom: 8px;
+
+        .weekday {
+            text-align: center;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(108, 99, 255, 0.8);
+            padding: 4px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+    }
+
+    .calendar-grid {
+        .week {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 2px;
+            margin-bottom: 2px;
+        }
+
+        .day-cell {
+            aspect-ratio: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.2s ease;
+            gap: 3px;
+
+            &:hover:not(.other-month) {
+                background: rgba(108, 99, 255, 0.2);
+                transform: scale(1.05);
+            }
+
+            .day-number {
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.9rem;
+                font-weight: 500;
+                color: #E0E0FF;
+                line-height: 1;
+            }
+
+            .expense-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #FF6584;
+                animation: pulse 2s infinite;
+            }
+
+            &.other-month {
+                opacity: 0.2;
+                cursor: default;
+
+                .day-number {
+                    color: #888;
+                }
+            }
+
+            &.today {
+                border: 2px solid rgba(108, 99, 255, 0.6);
+
+                .day-number {
+                    color: #6C63FF;
+                    font-weight: 700;
+                }
+            }
+
+            &.selected {
+                background: linear-gradient(135deg, #6C63FF, #8B84FF) !important;
+                box-shadow: 0 4px 16px rgba(108, 99, 255, 0.5);
+                transform: scale(1.08);
+
+                .day-number {
+                    color: white;
+                    font-weight: 700;
+                }
+
+                .expense-dot {
+                    background: white;
+                }
+            }
+
+            &.has-expenses:not(.selected):not(.other-month) {
+                background: rgba(255, 101, 132, 0.08);
+            }
+        }
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.6;
+        transform: scale(1.3);
+    }
+}

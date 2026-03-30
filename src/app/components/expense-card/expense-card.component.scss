@@ -1,0 +1,249 @@
+.expense-card-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 4px;
+
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #E0E0FF;
+            margin: 0;
+
+            mat-icon {
+                color: #6C63FF;
+                font-size: 1.1rem;
+            }
+        }
+
+        .total-badge {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(255, 101, 132, 0.2));
+            border: 1px solid rgba(108, 99, 255, 0.3);
+            color: #E0E0FF;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+    }
+
+    // ─── Skeleton Loader ───────────────────────────────────
+    .skeleton-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .skeleton-card {
+        background: #1A1A2E;
+        border-radius: 12px;
+        padding: 16px 20px;
+        border: 1px solid rgba(108, 99, 255, 0.15);
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .skeleton-line {
+        height: 12px;
+        border-radius: 6px;
+        background: linear-gradient(90deg, #1e1e38 25%, #2a2a4a 50%, #1e1e38 75%);
+        background-size: 200% 100%;
+        animation: shimmer 1.5s infinite;
+
+        &.wide {
+            width: 80%;
+        }
+
+        &.medium {
+            width: 55%;
+        }
+
+        &.narrow {
+            width: 40%;
+        }
+    }
+
+    // ─── Empty State ───────────────────────────────────────
+    .empty-state {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 20px;
+        color: rgba(224, 224, 255, 0.4);
+        text-align: center;
+        gap: 8px;
+
+        .empty-icon {
+            font-size: 3rem;
+            width: 3rem;
+            height: 3rem;
+            color: rgba(108, 99, 255, 0.3);
+        }
+
+        p {
+            font-family: 'Sora', sans-serif;
+            font-size: 1rem;
+            color: rgba(224, 224, 255, 0.5);
+            margin: 0;
+        }
+
+        span {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+        }
+    }
+
+    // ─── Cards List ────────────────────────────────────────
+    .cards-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .expense-item {
+        background: #1A1A2E !important;
+        border: 1px solid rgba(108, 99, 255, 0.15) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2) !important;
+        transition: all 0.25s ease;
+
+        &:hover {
+            border-color: rgba(108, 99, 255, 0.4) !important;
+            box-shadow: 0 6px 24px rgba(108, 99, 255, 0.2) !important;
+            transform: translateY(-2px);
+        }
+
+        .card-content {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+        }
+
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-details {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+
+            .amount {
+                font-family: 'Sora', sans-serif;
+                font-size: 1.2rem;
+                font-weight: 700;
+                color: #6C63FF;
+            }
+
+            .reason {
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.9rem;
+                color: #E0E0FF;
+                font-weight: 500;
+            }
+
+            .paid-by {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-family: 'DM Sans', sans-serif;
+                font-size: 0.8rem;
+                color: rgba(224, 224, 255, 0.5);
+
+                .small-icon {
+                    font-size: 0.9rem;
+                    width: 0.9rem;
+                    height: 0.9rem;
+                }
+            }
+        }
+
+        .delete-btn {
+            color: rgba(255, 101, 132, 0.5);
+            transition: all 0.2s;
+
+            &:hover {
+                color: #FF6584;
+                transform: scale(1.1);
+            }
+        }
+    }
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+    // ─── Deleted Expense Styles ────────────────────────────
+    .expense-item.deleted {
+        opacity: 0.6;
+        border-color: rgba(255, 101, 132, 0.2) !important;
+
+        &:hover {
+            border-color: rgba(255, 101, 132, 0.3) !important;
+            box-shadow: 0 6px 24px rgba(255, 101, 132, 0.15) !important;
+        }
+
+        .card-details {
+            .amount {
+                text-decoration: line-through;
+                color: rgba(108, 99, 255, 0.5);
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                .deleted-badge {
+                    font-size: 0.65rem;
+                    font-weight: 600;
+                    color: #FF6584;
+                    background: rgba(255, 101, 132, 0.15);
+                    padding: 2px 8px;
+                    border-radius: 10px;
+                    border: 1px solid rgba(255, 101, 132, 0.3);
+                }
+            }
+
+            .reason {
+                color: rgba(224, 224, 255, 0.4);
+            }
+
+            .paid-by {
+                color: rgba(224, 224, 255, 0.3);
+            }
+        }
+
+        .avatar {
+            opacity: 0.5;
+        }
+    }

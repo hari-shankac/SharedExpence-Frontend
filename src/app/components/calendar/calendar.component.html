@@ -1,0 +1,20 @@
+<div class="calendar-container">
+    <div class="calendar-header">
+        <span class="month-label">{{ currentMonthLabel }}</span>
+    </div>
+
+    <div class="weekday-row">
+        <div class="weekday" *ngFor="let wd of weekdays">{{ wd }}</div>
+    </div>
+
+    <div class="calendar-grid">
+        <div class="week" *ngFor="let week of weeks">
+            <div class="day-cell" *ngFor="let day of week" [class.other-month]="!day.isCurrentMonth"
+                [class.today]="day.isToday" [class.selected]="day.isSelected"
+                [class.has-expenses]="day.hasExpenses && day.isCurrentMonth" (click)="selectDay(day)">
+                <span class="day-number">{{ day.date.getDate() }}</span>
+                <span class="expense-dot" *ngIf="day.hasExpenses && day.isCurrentMonth"></span>
+            </div>
+        </div>
+    </div>
+</div>

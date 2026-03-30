@@ -1,0 +1,14 @@
+<div class="tree-view-container">
+    <div class="tree-header">
+        <mat-icon>account_tree</mat-icon>
+        <span>Expense Tree</span>
+        <span class="tree-hint">Click to expand • Drag to pan • Scroll to zoom</span>
+    </div>
+
+    <div class="empty-tree" *ngIf="!treeData.length">
+        <mat-icon>park</mat-icon>
+        <p>No expense data available</p>
+    </div>
+
+    <div #treeContainer class="d3-container" [class.hidden]="!treeData.length"></div>
+</div>

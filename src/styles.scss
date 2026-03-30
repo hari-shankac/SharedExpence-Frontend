@@ -1,0 +1,135 @@
+// Include theming for Angular Material with `mat.theme()`.
+// This Sass mixin will define CSS variables that are used for styling Angular Material
+// components according to the Material 3 design spec.
+// Learn more about theming and how to use it for your application's
+// custom components at https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+    height: 100%;
+    @include mat.theme((color: (primary: mat.$azure-palette,
+                tertiary: mat.$blue-palette,
+            ),
+            typography: Roboto,
+            density: 0,
+        ));
+}
+
+body {
+    // Force dark color scheme for our dark-mode design
+    color-scheme: dark;
+
+    // Set a default background, font and text colors for the application using
+    // Angular Material's system-level CSS variables. Learn more about these
+    // variables at https://material.angular.dev/guide/system-variables
+    background-color: var(--mat-sys-surface);
+    color: var(--mat-sys-on-surface);
+    font: var(--mat-sys-body-medium);
+
+    // Reset the user agent margin.
+    margin: 0;
+    height: 100%;
+}
+
+/* ── Google Fonts ───────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+
+/* ── Reset & Root ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #6C63FF;
+    --accent: #FF6584;
+    --bg-dark: #0F0F1A;
+    --surface: #1A1A2E;
+    --text: #E0E0FF;
+    --border: rgba(108, 99, 255, 0.2);
+}
+
+html,
+body {
+    height: 100%;
+    background: var(--bg-dark);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(108, 99, 255, 0.4);
+    border-radius: 3px;
+}
+
+/* ── Angular Material Dark Theme overrides ──────────────── */
+.mat-mdc-dialog-container {
+    background: #1A1A2E !important;
+    color: var(--text) !important;
+    border-radius: 16px !important;
+}
+
+.mat-mdc-dialog-title {
+    color: var(--text) !important;
+    font-family: 'Sora', sans-serif !important;
+}
+
+.mat-mdc-form-field-label,
+.mat-mdc-floating-label {
+    color: rgba(224, 224, 255, 0.7) !important;
+}
+
+.mat-mdc-input-element,
+.mat-mdc-select-value-text {
+    color: var(--text) !important;
+}
+
+.mdc-text-field--filled:not(.mdc-text-field--disabled) {
+    background-color: rgba(108, 99, 255, 0.08) !important;
+}
+
+.mat-mdc-option {
+    color: var(--text) !important;
+}
+
+.mat-mdc-option:hover {
+    background: rgba(108, 99, 255, 0.15) !important;
+}
+
+.mdc-text-field--outlined .mdc-notched-outline__leading,
+.mdc-text-field--outlined .mdc-notched-outline__notch,
+.mdc-text-field--outlined .mdc-notched-outline__trailing {
+    border-color: var(--border) !important;
+}
+
+.mat-calendar-body-selected {
+    background-color: var(--primary) !important;
+}
+
+.mat-calendar-body-cell-content {
+    color: var(--text) !important;
+}
+
+.mat-datepicker-content {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+}
+
+.mat-mdc-button.mat-primary {
+    color: var(--primary) !important;
+}

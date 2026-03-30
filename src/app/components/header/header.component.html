@@ -1,0 +1,24 @@
+<mat-toolbar class="app-header">
+  <div class="header-left">
+    <span class="app-title">🏠 Expense Tracker</span>
+  </div>
+  <div class="header-controls">
+    <mat-form-field appearance="outline" class="month-select">
+      <mat-label>Month</mat-label>
+      <mat-select [(ngModel)]="selectedMonth" (ngModelChange)="onMonthYearChange()">
+        <mat-option *ngFor="let m of months" [value]="m.value">{{ m.label }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="year-select">
+      <mat-label>Year</mat-label>
+      <mat-select [(ngModel)]="selectedYear" (ngModelChange)="onMonthYearChange()">
+        <mat-option *ngFor="let y of years" [value]="y">{{ y }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-raised-button color="primary" class="add-btn" (click)="openAddDialog()">
+      <mat-icon>add</mat-icon> Add Expense
+    </button>
+  </div>
+</mat-toolbar>

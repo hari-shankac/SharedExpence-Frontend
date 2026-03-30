@@ -1,0 +1,23 @@
+<div class="dashboard-layout">
+    <app-header [users]="users" (monthYearChanged)="onMonthYearChanged($event)" (expenseAdded)="onExpenseAdded($event)">
+    </app-header>
+
+    <main class="dashboard-main">
+        <div class="left-panel">
+            <app-calendar [expenseDates]="expenseDates" [selectedDate]="selectedDate" [month]="selectedMonth"
+                [year]="selectedYear" (dateSelected)="onDateSelected($event)">
+            </app-calendar>
+
+            <div class="cards-area">
+                <app-expense-card [expenses]="expenses" [loading]="loadingCards" [selectedDate]="selectedDate"
+                    (deleteExpense)="onDeleteExpense($event)">
+                </app-expense-card>
+            </div>
+        </div>
+
+        <div class="right-panel">
+            <app-tree-view [treeData]="treeData" [selectedDate]="selectedDate" (dateSelected)="onDateSelected($event)">
+            </app-tree-view>
+        </div>
+    </main>
+</div>
